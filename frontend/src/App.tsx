@@ -5,14 +5,14 @@ import { ArrowLeft, X } from 'lucide-react'
 import { getMemories } from './data/memories'
 import { getHotspots, scenes } from './data/scenes'
 import type { Hotspot, SceneId, SceneObject } from './data/scenes'
-import { AnimatedActor } from './AnimatedActor'
-import { slideRoute } from './data/animation'
+import { OutdoorPlay } from './OutdoorPlay'
 import { DeviceView, screenFocus } from './Devices'
 import { Island } from './Island'
 import { assetUrl } from './sceneAssets'
 import { SlideEncounter } from './SlideEncounter'
 import './styles.css'
 import './agent.css'
+import './outdoor.css'
 
 type AppProps = {
   onObjectClick?: (object: SceneObject) => void
@@ -203,6 +203,7 @@ function SceneView({ id, device, slideTrigger, onActivate }: {
   onActivate: (hotspot: Hotspot) => void
 }) {
   const scene = scenes[id]
+  const canvas = useRef<HTMLDivElement>(null)
   const isPresent = useIsPresent()
   const reduceMotion = useReducedMotion()
   const [cameraAtRest, setCameraAtRest] = useState(!device)
@@ -237,7 +238,7 @@ function SceneView({ id, device, slideTrigger, onActivate }: {
         animate={{ scale: device ? focus?.zoom ?? 1 : 1, x: `${device ? 50 - originX : 0}%`, y: `${device ? 50 - originY : 0}%` }}
         transition={{ duration: reduceMotion ? 0 : 0.53, ease: [0.22, 0.8, 0.22, 1] }}
       >
-        <div className="parallax-canvas">
+        <div className="parallax-canvas" ref={canvas}>
           <img
             className="scene-art"
             src={sceneUrl(id)}
@@ -247,7 +248,7 @@ function SceneView({ id, device, slideTrigger, onActivate }: {
             draggable={false}
           />
           {id === 'outdoor' && (
-            <AnimatedActor route={slideRoute} imageWidth={scene.imageWidth} imageHeight={scene.imageHeight} width={110} trigger={slideTrigger} />
+            <OutdoorPlay canvas={canvas} slideTrigger={slideTrigger} />
           )}
           {getHotspots(id).map(hotspot => (
             <HotspotButton key={hotspot.label} hotspot={hotspot} onClick={() => onActivate(hotspot)} />

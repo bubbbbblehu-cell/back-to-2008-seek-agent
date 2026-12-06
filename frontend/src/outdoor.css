@@ -1,0 +1,67 @@
+.courtyard-children, .hopscotch-board { position: absolute; inset: 0; pointer-events: none; }
+.courtyard-children { z-index: 2; }
+.actor-shadow {
+  position: absolute;
+  left: 32%;
+  bottom: -1%;
+  width: 36%;
+  height: 9%;
+  border-radius: 50%;
+  background: #251a11a6;
+  filter: blur(2px);
+}
+.scene-actor[data-pose="hop-one"] .actor-sprite { animation: none; background-position-x: 66.6667%; }
+.scene-actor[data-pose="hop-two"] .actor-sprite { animation: none; background-position-x: 33.3333%; }
+.hopscotch-hotspot { left: 41.5%; top: 71%; width: 18.5%; height: 24%; z-index: 3; }
+.hopscotch-board { z-index: 3; }
+.hopscotch-board > button {
+  position: absolute;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #312213;
+  background: transparent;
+  font-size: clamp(10px, 1.6vw, 16px);
+}
+.hopscotch-board > button[data-next="true"] {
+  pointer-events: auto;
+  border-color: #fff3a2;
+  background: #ffe980af;
+  box-shadow: 0 0 8px #22170a6b;
+}
+.hopscotch-status {
+  position: absolute;
+  z-index: 3;
+  inset: 4% auto auto 3%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  max-width: 92%;
+  padding: .45rem .65rem;
+  border-radius: .45rem;
+  background: #f9edd8;
+  color: #392d22;
+  font-size: clamp(11px, 1.5vw, 15px);
+  pointer-events: auto;
+}
+.hopscotch-status button, .hop-dialog button:not(.object-close) {
+  padding: .3rem .65rem;
+  border: 1px solid #9e896a;
+  border-radius: .4rem;
+  background: #f5e8d2;
+  color: #392d22;
+}
+.hop-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+.hop-community-note { font-size: .85rem; }
+.hop-memories { max-height: 35dvh; overflow: auto; padding: 0; list-style: none; }
+.hop-memories li { padding: .65rem 0; border-top: 1px solid #c6b396; }
+.hop-memories p { margin: .35rem 0; overflow-wrap: anywhere; }
+.hop-form { display: grid; gap: .45rem; }
+.hop-form textarea { width: 100%; resize: vertical; font: inherit; }
+.hopscotch-hotspot .hotspot-tip {
+  visibility: visible;
+  opacity: 1;
+  color: #f8efdf;
+  background: #352c20e6;
+}

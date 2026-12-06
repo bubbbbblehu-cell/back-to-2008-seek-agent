@@ -1,4 +1,4 @@
-export type Pose = 'idle' | 'walk' | 'climb' | 'sit' | 'slide' | 'wave'
+export type Pose = 'idle' | 'walk' | 'climb' | 'sit' | 'slide' | 'wave' | 'hop-one' | 'hop-two'
 
 export type Movement = {
   path: string
@@ -21,6 +21,8 @@ export const spriteSheet = {
     sit: { row: 3, duration: 0.55, once: true },
     slide: { row: 4, duration: 0.48 },
     wave: { row: 5, duration: 0.72 },
+    'hop-one': { row: 2, duration: 0.46 },
+    'hop-two': { row: 3, duration: 0.46 },
   } satisfies Record<Pose, { row: number; duration: number; once?: boolean }>,
 }
 
