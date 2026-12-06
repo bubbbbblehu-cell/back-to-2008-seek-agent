@@ -19,7 +19,7 @@ test('three-room HTTP guide and browsing', async t => {
   }
   await t.test('clear input directly recommends, same room acknowledged',async () => {
     const r = await (await post({memory:'小时候爱看的电视剧',roomId:'screen',answers:[]})).json();
-    assert.equal(r.action,'recommend'); assert.equal(r.roomId,'screen'); assert.match(r.reason,/当前/);
+    assert.equal(r.action,'recommend'); assert.equal(r.roomId,'screen'); assert.match(r.reason,/留在这儿/);
   });
   await t.test('unresolved, mixed or tentative reply offers manual selection',async () => {
     for (const answer of ['记不清','可能是电视剧','滑梯和文具盒']) {

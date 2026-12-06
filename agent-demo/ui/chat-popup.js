@@ -11,8 +11,8 @@ function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({i
  const log=make('div',null,'mc-log');log.setAttribute('role','log');log.setAttribute('aria-label','对话记录');
  const form=make('form',null,'mc-form'), input=make('input'), submit=make('button','发送','mc-send');
  input.setAttribute('aria-label','写下你的回答');input.placeholder='写下一句话';input.maxLength=300;submit.type='submit';form.append(input,submit);
- const foot=make('div',null,'mc-foot'), sample=button('试一个示例',()=>{if(!state)return;const example=state.kind==='guide'?'记得放学后的那一刻':'小时候玩过灰色水泥大象滑梯';if(!state.memory){send(example)}else{input.focus()}},'mc-plain'), again=button('重新开始',()=>start(state.kind),'mc-plain');
- foot.append(sample,again);
+ const foot=make('div',null,'mc-foot'), wander=button('先自己逛逛',()=>dlg.close(),'mc-plain'), sample=button('试一个示例',()=>{if(!state)return;const example=state.kind==='guide'?'记得放学后的那一刻':'小时候玩过灰色水泥大象滑梯';if(!state.memory){state.sample=true;send(example)}else{input.focus()}},'mc-plain'), again=button('重新开始',()=>start(state.kind),'mc-plain');
+ foot.append(wander,sample,again);
  dlg.append(head,log,form,foot);document.body.append(dlg);
  let state=null,ticket=0,lastFocus=null;const current=()=>state?.kind;
  function append(text,who='bot'){const msg=make('p',text,'mc-msg mc-'+who);log.append(msg);log.scrollTop=log.scrollHeight;return msg}
@@ -23,9 +23,9 @@ function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({i
  }
  function done(ended){state.ended=ended;input.disabled=ended;submit.disabled=ended;sample.hidden=Boolean(state.memory)}
  function start(which){
-  ticket++;state={kind:which,memory:'',answers:[],question:null,busy:false,ended:false};
+  ticket++;state={kind:which,memory:'',answers:[],question:null,busy:false,ended:false,sample:false};
   title.textContent=which==='guide'?'走廊引导员':'滑梯寻物员';mode.textContent='等待开始';log.replaceChildren();
-  append(which==='guide'?'还记得哪一幕？告诉我一点，我帮你找门。':'你记得那座滑梯长什么样？我可以翻翻这个房间的档案。');
+  append(which==='guide'?'有哪一幕忽然想起来了？不用讲完整，说一个小细节就好。':'说说你记得的那座滑梯吧。哪怕只有一点印象，我也可以翻翻这里的档案。');
   input.value='';done(false);
  }
  function open(which){
@@ -49,7 +49,7 @@ function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({i
    const links=arr=>arr.map(x=>['进入「'+x.name+'」',()=>{dlg.close();onRoom(x.id)}]);
    if(j.action==='ask'&&typeof j.question==='string'){
      s.question=j.question;append(j.question);done(false);
-     if(mode.textContent==='模拟联调'){
+     if(s.sample&&mode.textContent==='模拟联调'){
        const choices=which==='guide'?['下课玩的滑梯','动画片的片尾曲','双层文具盒','记不清']:['有湖的公园','家属院晾衣场','记不清'];
        actions(choices.map(v=>[v,()=>send(v)]));
      }
