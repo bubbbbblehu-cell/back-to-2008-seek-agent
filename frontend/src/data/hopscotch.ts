@@ -42,10 +42,5 @@ export const secondRoute = hopRoute(east)
 export const secondTurn = firstRoute.reduce((sum, step) => sum + step.duration, 0) / 2
 export const standbyRoutes = [[wait(west, 1000)], [wait(east, 1000, 'left')]]
 export const heroHome = { x: 1080, y: 798 }
-const edge = { x: 1115, y: 734 }
-export const wander = [
-  wait(heroHome, 1400),
-  line(heroHome, edge, 'walk', 1250),
-  wait(edge, 1100, 'left'),
-  line(edge, heroHome, 'walk', 1350, 'left'),
-]
+export const heroIdle = [wait(heroHome, 1000)]
+export const doorPath: Point[] = [{ x: 795, y: 650 }, { x: 754, y: 580 }, { x: 748, y: 512 }]

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, RefObject } from 'react'
+import type { FormEvent, ReactNode, RefObject } from 'react'
 import { AnimatedActor } from './AnimatedActor'
 import type { GroundTarget } from './AnimatedActor'
 import { slideRoute } from './data/animation'
-import { firstRoute, gameSteps, heroHome, secondRoute, secondTurn, squares, standbyRoutes, start, wander } from './data/hopscotch'
+import { doorPath, firstRoute, gameSteps, heroHome, heroIdle, secondRoute, secondTurn, squares, standbyRoutes, start } from './data/hopscotch'
 import { hopscotchCommunity } from './data/hopscotchCommunity'
 import type { HopMemory, HopscotchCommunitySource } from './data/hopscotchCommunity'
 
@@ -12,7 +12,14 @@ const height = 941
 const dimensions = { imageWidth: width, imageHeight: height }
 const limit = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
-export function OutdoorPlay({ canvas, slideTrigger }: { canvas: RefObject<HTMLDivElement | null>; slideTrigger: number }) {
+type Props = {
+  canvas: RefObject<HTMLDivElement | null>
+  slideTrigger: number
+  renderDoor: (walkHome: () => void) => ReactNode
+  onEnter: () => void
+}
+
+export function OutdoorPlay({ canvas, slideTrigger, renderDoor, onEnter }: Props) {
   const target = useRef<GroundTarget | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [panel, setPanel] = useState<'choices' | 'memory' | null>(null)
@@ -20,6 +27,7 @@ export function OutdoorPlay({ canvas, slideTrigger }: { canvas: RefObject<HTMLDi
   const [jumping, setJumping] = useState(false)
   const [done, setDone] = useState(false)
   const [finishedSlide, setFinishedSlide] = useState(0)
+  const [entering, setEntering] = useState(false)
   const sliding = slideTrigger !== finishedSlide
   const playing = step !== null
 
@@ -29,19 +37,35 @@ export function OutdoorPlay({ canvas, slideTrigger }: { canvas: RefObject<HTMLDi
 
   useEffect(() => {
     const node = canvas.current
-    if (!node || panel || playing || sliding) return
-    function follow(event: PointerEvent) {
-      if (event.pointerType !== 'mouse' || !node) return
+    if (!node || panel || playing || sliding || entering) return
+    function walk(event: MouseEvent) {
+      if (!node || !(event.target instanceof Element) || event.target.closest('button, dialog')) return
       const rect = node.getBoundingClientRect()
       if (!rect.width || !rect.height) return
-      target.current = {
-        x: limit((event.clientX - rect.left) / rect.width * width, 688, 1105),
-        y: limit((event.clientY - rect.top) / rect.height * height, 684, 885),
-      }
+      const x = (event.clientX - rect.left) / rect.width * width
+      const y = (event.clientY - rect.top) / rect.height * height
+      // Keep ordinary destinations in the open courtyard, clear of the slide and stone furniture.
+      if (x < 660 || x > 1130 || y < 650 || y > 905) return
+      target.current = { x: limit(x, 688, 1105), y: limit(y, 684, 885) }
     }
-    node.addEventListener('pointermove', follow)
-    return () => node.removeEventListener('pointermove', follow)
-  }, [canvas, panel, playing, sliding])
+    node.addEventListener('click', walk)
+    return () => node.removeEventListener('click', walk)
+  }, [canvas, panel, playing, sliding, entering])
+
+  function walkHome() {
+    if (entering) return
+    setEntering(true)
+    setFinishedSlide(slideTrigger)
+    setStep(null)
+    setJumping(false)
+    setDone(false)
+    function advance(index: number) {
+      const next = doorPath[index]
+      if (next) target.current = { ...next, arrive: () => advance(index + 1) }
+      else onEnter()
+    }
+    advance(0)
+  }
 
   function join() {
     setFinishedSlide(slideTrigger)
@@ -77,18 +101,19 @@ export function OutdoorPlay({ canvas, slideTrigger }: { canvas: RefObject<HTMLDi
   return (
     <>
       <div className="courtyard-children" aria-hidden="true">
-        <AnimatedActor {...dimensions} width={106} grounded route={playing ? standbyRoutes[0] : firstRoute} tone={18} />
-        <AnimatedActor {...dimensions} width={99} grounded route={playing ? standbyRoutes[1] : secondRoute} startOffset={playing ? 0 : secondTurn} tone={-18} />
-        {sliding && !playing ? (
+        <AnimatedActor {...dimensions} width={106} grounded route={playing ? standbyRoutes[0] : firstRoute} tone={-9} variant="cap" />
+        <AnimatedActor {...dimensions} width={99} grounded route={playing ? standbyRoutes[1] : secondRoute} startOffset={playing ? 0 : secondTurn} tone={17} variant="ribbon" />
+        {sliding && !playing && !entering ? (
           <AnimatedActor {...dimensions} width={110} route={slideRoute} trigger={slideTrigger} onRouteEnd={() => {
             target.current = { x: 698, y: 745, snap: true }
             setFinishedSlide(slideTrigger)
           }} />
         ) : (
-          <div data-player><AnimatedActor {...dimensions} width={108} grounded route={wander} target={target} /></div>
+          <div data-player data-entering={entering || undefined}><AnimatedActor {...dimensions} width={108} grounded route={heroIdle} target={target} /></div>
         )}
       </div>
-      {!playing && (
+      {renderDoor(walkHome)}
+      {!playing && !entering && (
         <button type="button" className="hotspot hopscotch-hotspot" aria-label="跳房子"
           onClick={() => { setDone(false); setPanel('choices') }}>
           <span aria-hidden="true" className="hotspot-tip">跳房子</span>

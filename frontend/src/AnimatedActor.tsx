@@ -25,6 +25,7 @@ type ActorProps = {
   lines?: string[]
   sprite?: typeof spriteSheet
   grounded?: boolean
+  variant?: 'cap' | 'ribbon'
   target?: RefObject<GroundTarget | null>
   onRouteEnd?: () => void
 }
@@ -33,7 +34,7 @@ const nextLine = (lines: string[]) => lines[Math.floor(Math.random() * lines.len
 
 export function AnimatedActor({
   route, imageWidth, imageHeight, width, startOffset = 0,
-  trigger = 0, name, tone = 0, lines, sprite = spriteSheet, grounded = false, target, onRouteEnd,
+  trigger = 0, name, tone = 0, lines, sprite = spriteSheet, grounded = false, variant, target, onRouteEnd,
 }: ActorProps) {
   const paths = useRef<(SVGPathElement | null)[]>([])
   const lengths = useRef<number[]>([])
@@ -98,6 +99,10 @@ export function AnimatedActor({
     if (distance < 1 || stride === distance) {
       position(goal)
       posture('idle', goal.facing)
+      if (reached.current !== goal) {
+        reached.current = goal
+        goal.arrive?.()
+      }
       return
     }
     position({ x: point.current.x + dx / distance * stride, y: point.current.y + dy / distance * stride })
@@ -169,7 +174,7 @@ export function AnimatedActor({
         <path key={index} d={path} ref={element => { paths.current[index] = element }} />
       ))}
     </svg>
-    <motion.div className="scene-actor" aria-hidden="true" data-pose={pose} data-grounded={grounded || undefined} style={{ left: x, top: y, width: grounded ? size : `${width / imageWidth * 100}%`, zIndex: grounded ? depth : undefined }}>
+    <motion.div className="scene-actor" aria-hidden="true" data-pose={pose} data-variant={variant} data-grounded={grounded || undefined} style={{ left: x, top: y, width: grounded ? size : `${width / imageWidth * 100}%`, zIndex: grounded ? depth : undefined }}>
       {line && <span className="actor-bubble">{line}</span>}
       {grounded && <span className="actor-shadow" />}
       <motion.span className="actor-body" style={grounded ? { y: lift } : undefined}>

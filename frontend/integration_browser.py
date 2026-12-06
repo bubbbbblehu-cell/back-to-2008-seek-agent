@@ -91,11 +91,26 @@ with sync_playwright() as pw:
     canvas = outdoor.locator(".parallax-canvas")
     region = canvas.bounding_box()
     assert region
-    outdoor.mouse.move(region["x"] + region["width"] * .43, region["y"] + region["height"] * .85)
-    outdoor.wait_for_function("parseFloat(document.querySelector('[data-player] .scene-actor').style.left) < 48")
-    outdoor.mouse.move(region["x"] + region["width"] * .65, region["y"] + region["height"] * .90)
-    outdoor.wait_for_function("parseFloat(document.querySelector('[data-player] .scene-actor').style.left) > 60")
-
+    expect(outdoor.locator('.courtyard-children [data-variant="cap"]')).to_have_count(1)
+    expect(outdoor.locator('.courtyard-children [data-variant="ribbon"]')).to_have_count(1)
+    player = outdoor.locator("[data-player] .scene-actor")
+    before_hover = player.get_attribute("style")
+    x = region["x"] + region["width"] * .646
+    y = region["y"] + region["height"] * .89
+    outdoor.mouse.move(x, y)
+    outdoor.wait_for_timeout(220)
+    assert player.get_attribute("style") == before_hover
+    outdoor.mouse.click(x, y)
+    expect(player).to_have_attribute("data-pose", "walk")
+    outdoor.wait_for_function("parseFloat(document.querySelector('[data-player] .scene-actor').style.top) > 87")
+    outdoor.get_by_role("button", name="开门进客厅").click()
+    expect(outdoor.locator("[data-player]")).to_have_attribute("data-entering", "true")
+    expect(player).to_have_attribute("data-pose", "walk")
+    assert outdoor.url.endswith("/#outdoor")
+    outdoor.wait_for_function("parseFloat(document.querySelector('[data-player] .scene-actor').style.top) < 65")
+    expect(outdoor).to_have_url(base + "/#living")
+    outdoor.get_by_role("button", name="返回室外").click()
+    expect(outdoor).to_have_url(base + "/#outdoor")
     outdoor.get_by_role("button", name="跳房子", exact=True).click()
     outdoor.get_by_role("button", name="加入游戏").click()
     for _ in range(9):
@@ -116,4 +131,4 @@ with sync_playwright() as pw:
     outdoor.get_by_role("button", name="我也记得", exact=True).click()
     expect(community).to_contain_text("我用小石头跳房子。")
     assert not errors, errors
-    print("PASS: three direct entrances, scene images, television and computer, paired consent and withdrawal, seek evidence, isolated solo demos, outdoor hopscotch and community")
+    print("PASS: three direct entrances, scene images, television and computer, paired consent and withdrawal, seek evidence, isolated solo demos, outdoor click-to-walk, animated doorway, hopscotch and community")

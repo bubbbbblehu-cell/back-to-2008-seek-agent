@@ -204,6 +204,8 @@ function SceneView({ id, device, slideTrigger, onActivate }: {
 }) {
   const scene = scenes[id]
   const canvas = useRef<HTMLDivElement>(null)
+  const hotspots = getHotspots(id)
+  const door = id === 'outdoor' ? hotspots.find(hotspot => hotspot.action.kind === 'navigate') : undefined
   const isPresent = useIsPresent()
   const reduceMotion = useReducedMotion()
   const [cameraAtRest, setCameraAtRest] = useState(!device)
@@ -247,10 +249,12 @@ function SceneView({ id, device, slideTrigger, onActivate }: {
             alt={scene.label}
             draggable={false}
           />
-          {id === 'outdoor' && (
-            <OutdoorPlay canvas={canvas} slideTrigger={slideTrigger} />
+          {door && (
+            <OutdoorPlay canvas={canvas} slideTrigger={slideTrigger}
+              renderDoor={walkHome => <HotspotButton hotspot={door} onClick={walkHome} />}
+              onEnter={() => onActivate(door)} />
           )}
-          {getHotspots(id).map(hotspot => (
+          {hotspots.filter(hotspot => hotspot !== door).map(hotspot => (
             <HotspotButton key={hotspot.label} hotspot={hotspot} onClick={() => onActivate(hotspot)} />
           ))}
         </div>
