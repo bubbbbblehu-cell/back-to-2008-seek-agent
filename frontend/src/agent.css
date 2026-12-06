@@ -20,3 +20,5 @@
 .slide-encounter small { display: block; margin-top: .4rem; }
 .game[data-outdoor="true"] { grid-template-rows: auto minmax(0, 1fr); }
 .game[data-outdoor="true"] .game-bar { min-height: var(--bar-height); flex-wrap: wrap; }
+.encounter-examples { margin-top: 1rem; padding-top: .5rem; border-top: 1px solid #c2b49d; }
+.encounter-examples p { margin: .25rem 0 .65rem; }
