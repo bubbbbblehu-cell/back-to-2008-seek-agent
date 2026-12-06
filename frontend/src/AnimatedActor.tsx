@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'framer-motion'
 import { spriteSheet } from './data/animation'
-import type { Movement, Pose } from './data/animation'
+import type { ActorSprite, Movement, Pose } from './data/animation'
 import { assetUrl } from './sceneAssets'
 
 type Point = { x: number; y: number }
@@ -23,9 +23,8 @@ type ActorProps = {
   name?: string
   tone?: number
   lines?: string[]
-  sprite?: typeof spriteSheet
+  sprite?: ActorSprite
   grounded?: boolean
-  variant?: 'cap' | 'ribbon'
   target?: RefObject<GroundTarget | null>
   onRouteEnd?: () => void
 }
@@ -34,7 +33,7 @@ const nextLine = (lines: string[]) => lines[Math.floor(Math.random() * lines.len
 
 export function AnimatedActor({
   route, imageWidth, imageHeight, width, startOffset = 0,
-  trigger = 0, name, tone = 0, lines, sprite = spriteSheet, grounded = false, variant, target, onRouteEnd,
+  trigger = 0, name, tone = 0, lines, sprite = spriteSheet, grounded = false, target, onRouteEnd,
 }: ActorProps) {
   const paths = useRef<(SVGPathElement | null)[]>([])
   const lengths = useRef<number[]>([])
@@ -154,7 +153,7 @@ export function AnimatedActor({
     if (onRouteEnd && time.current >= cycle) onRouteEnd()
   })
 
-  const spec = sprite.poses[pose]
+  const spec = sprite.poses[pose] ?? sprite.poses.idle
   const rowPosition = sprite.rows > 1 ? spec.row / (sprite.rows - 1) * 100 : 0
   const spriteStyle = {
     '--sprite-image': `url("${assetUrl(sprite.image)}")`,
@@ -174,7 +173,7 @@ export function AnimatedActor({
         <path key={index} d={path} ref={element => { paths.current[index] = element }} />
       ))}
     </svg>
-    <motion.div className="scene-actor" aria-hidden="true" data-pose={pose} data-variant={variant} data-grounded={grounded || undefined} style={{ left: x, top: y, width: grounded ? size : `${width / imageWidth * 100}%`, zIndex: grounded ? depth : undefined }}>
+    <motion.div className="scene-actor" aria-hidden="true" data-pose={pose} data-animated-hops={sprite.animatedHops || undefined} data-grounded={grounded || undefined} style={{ left: x, top: y, width: grounded ? size : `${width / imageWidth * 100}%`, zIndex: grounded ? depth : undefined }}>
       {line && <span className="actor-bubble">{line}</span>}
       {grounded && <span className="actor-shadow" />}
       <motion.span className="actor-body" style={grounded ? { y: lift } : undefined}>

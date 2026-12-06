@@ -91,8 +91,12 @@ with sync_playwright() as pw:
     canvas = outdoor.locator(".parallax-canvas")
     region = canvas.bounding_box()
     assert region
-    expect(outdoor.locator('.courtyard-children [data-variant="cap"]')).to_have_count(1)
-    expect(outdoor.locator('.courtyard-children [data-variant="ribbon"]')).to_have_count(1)
+    atlases = outdoor.locator(".courtyard-children .actor-sprite").evaluate_all(
+        "nodes => nodes.map(node => getComputedStyle(node).backgroundImage.match(/assets\\/([^\"']+)/)?.[1])")
+    assert atlases == ["courtyard-cap-boy.webp", "courtyard-bob-girl.webp", "child-sprites.webp"], atlases
+    for asset in atlases[:2]:
+        response = outdoor.request.get(base + "/assets/" + asset)
+        assert response.ok and response.headers["content-type"] == "image/webp"
     player = outdoor.locator("[data-player] .scene-actor")
     before_hover = player.get_attribute("style")
     x = region["x"] + region["width"] * .646

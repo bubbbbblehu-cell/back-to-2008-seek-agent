@@ -8,6 +8,16 @@ export type Movement = {
   talk?: boolean
 }
 
+type FrameRow = { row: number; duration: number; once?: boolean }
+export type ActorSprite = {
+  image: string
+  columns: number
+  rows: number
+  frameRatio: number
+  poses: Partial<Record<Pose, FrameRow>> & { idle: FrameRow }
+  animatedHops?: boolean
+}
+
 // Each row is an action and each column is one animation frame.
 export const spriteSheet = {
   image: 'assets/child-sprites.webp',
@@ -25,6 +35,21 @@ export const spriteSheet = {
     'hop-two': { row: 3, duration: 0.46 },
   } satisfies Record<Pose, { row: number; duration: number; once?: boolean }>,
 }
+
+function courtyardSprite(image: string): ActorSprite {
+  return {
+    image, columns: 4, rows: 4, frameRatio: 1, animatedHops: true,
+    poses: {
+      idle: { row: 0, duration: 1.4 },
+      walk: { row: 1, duration: 0.48 },
+      'hop-one': { row: 2, duration: 0.44, once: true },
+      'hop-two': { row: 3, duration: 0.44, once: true },
+    },
+  }
+}
+
+export const courtyardGirl = courtyardSprite('assets/courtyard-bob-girl.webp')
+export const courtyardFriend = courtyardSprite('assets/courtyard-cap-boy.webp')
 
 // Original compound.webp coordinates (1672 × 941). Paths follow the stairs
 // behind the elephant, the crest of the chute, and then its curved runout.

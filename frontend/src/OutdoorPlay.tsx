@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode, RefObject } from 'react'
 import { AnimatedActor } from './AnimatedActor'
 import type { GroundTarget } from './AnimatedActor'
-import { slideRoute } from './data/animation'
+import { courtyardFriend, courtyardGirl, slideRoute } from './data/animation'
 import { doorPath, firstRoute, gameSteps, heroHome, heroIdle, secondRoute, secondTurn, squares, standbyRoutes, start } from './data/hopscotch'
 import { hopscotchCommunity } from './data/hopscotchCommunity'
 import type { HopMemory, HopscotchCommunitySource } from './data/hopscotchCommunity'
@@ -101,8 +101,8 @@ export function OutdoorPlay({ canvas, slideTrigger, renderDoor, onEnter }: Props
   return (
     <>
       <div className="courtyard-children" aria-hidden="true">
-        <AnimatedActor {...dimensions} width={106} grounded route={playing ? standbyRoutes[0] : firstRoute} tone={-9} variant="cap" />
-        <AnimatedActor {...dimensions} width={99} grounded route={playing ? standbyRoutes[1] : secondRoute} startOffset={playing ? 0 : secondTurn} tone={17} variant="ribbon" />
+        <AnimatedActor {...dimensions} width={106} grounded route={playing ? standbyRoutes[0] : firstRoute} sprite={courtyardFriend} />
+        <AnimatedActor {...dimensions} width={99} grounded route={playing ? standbyRoutes[1] : secondRoute} startOffset={playing ? 0 : secondTurn} sprite={courtyardGirl} />
         {sliding && !playing && !entering ? (
           <AnimatedActor {...dimensions} width={110} route={slideRoute} trigger={slideTrigger} onRouteEnd={() => {
             target.current = { x: 698, y: 745, snap: true }
