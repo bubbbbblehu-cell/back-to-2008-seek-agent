@@ -7,6 +7,7 @@ const staticFiles = {
   '/styles.css':['styles.css','text/css; charset=utf-8'],
   '/chat-popup.js':['chat-popup.js','application/javascript; charset=utf-8'],
   '/chat-popup.css':['chat-popup.css','text/css; charset=utf-8'],
+  '/meet.js':['meet.js','application/javascript; charset=utf-8'],
   '/app.js':['app.js','application/javascript; charset=utf-8'],
 };
 export function createDemoServer(options) {

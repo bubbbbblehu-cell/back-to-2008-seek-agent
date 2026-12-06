@@ -1,10 +1,12 @@
 import {directory, getRoom, guide} from './guide.mjs';
+import {createEncounter} from './encounter.mjs';
 import http from 'node:http';
 import {pathToFileURL} from 'node:url';
 import {validate, seek, fail, liveDecision, mockDecision} from './seek.mjs';
 
-export function createServer({mode = process.env.SEEK_MODE || 'mock', decide, guideRequest, timeoutMs = 8000} = {}) {
+export function createServer({mode = process.env.SEEK_MODE || 'mock', decide, guideRequest, meetRequest, timeoutMs = 8000} = {}) {
   if (!['mock','live'].includes(mode)) throw Error('Unknown SEEK_MODE');
+  const encounter=createEncounter({request:meetRequest,timeoutMs});
   return http.createServer(async (req,res) => {
     if (req.url === '/api/guide') res.setHeader('X-Guide-Mode',process.env.OPENAI_API_KEY ? 'live' : 'mock');
     const send = (status,data) => {
@@ -18,7 +20,7 @@ export function createServer({mode = process.env.SEEK_MODE || 'mock', decide, gu
       const room = getRoom(req.url.slice('/api/rooms/'.length));
       return room ? send(200,room) : send(404,invalid('房间不存在。'));
     }
-    if (req.url !== '/api/guide' && req.url !== '/api/seek') return send(404,invalid('路径不存在。'));
+    if (req.url !== '/api/meet' && req.url !== '/api/guide' && req.url !== '/api/seek') return send(404,invalid('路径不存在。'));
     if (req.method !== 'POST') return send(405,invalid('请使用 POST。'));
     let input;
     try {
@@ -31,6 +33,14 @@ export function createServer({mode = process.env.SEEK_MODE || 'mock', decide, gu
       }
       input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch { return send(400,invalid('请求需要有效 JSON。')); }
+    if (req.url === '/api/meet') {
+      res.setHeader('X-Meet-Mode',process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL ? 'live':'mock');
+      try {
+        const token = req.headers.authorization?.match(/^Bearer ([a-f0-9-]+)$/)?.[1];
+        const result = await encounter(input,token);
+        return send(result.status,result.body);
+      } catch { return send(503,{message:'暂时无法判断细节，请稍后重试。'}); }
+    }
     const isGuide = req.url === '/api/guide';
     if (!isGuide) {
       if (!validate(input) || (input.roomId != null && input.roomId !== 'elephant-slide')) return send(400,invalid('请提供非空记忆和最多两轮问答。'));

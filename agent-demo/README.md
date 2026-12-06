@@ -37,3 +37,11 @@ POST /api/guide 使用本次入口描述 memory、最多一项入口问答 answe
 大厅自动选模式，响应头 X-Guide-Mode 表示实际路径。无 OPENAI_API_KEY 时使用本地关键词 mock，上面的固定示例可用于联调。有密钥时将三房目录、本次 memory、问答和当前 roomId 发给 OpenAI，由 OPENAI_MODEL 指定支持 JSON 输出的模型。SEEK_MODE 只控制滑梯寻物。服务不保存跨会话记忆。
 
 模型内部 browse 映射到原有前端动作 choose。服务器拦截目录外推荐和第二次追问，均返回手选目录。缺少模型名、上游失败或输出格式错误返回 502，超时返回 504；这些错误不会触发关键词推荐。自动测试使用替身模型响应，未进行真实模型验收。
+
+## 在滑梯旁遇到另一个人
+
+从 agent-demo 运行 `npm run dev`，两个独立浏览器窗口（普通窗口和无痕窗口）打开 http://127.0.0.1:8790 。分别点「出门找小朋友玩」。第一位留「滑梯在湖边，旁边有小亭子」，勾选自愿参与；第二位留「我只记得湖边」，也勾选。向导问起小亭子时，选「记得有」可得到建议。双方分别点「刷新进展」查看，再各自点「我愿意连接」。只有双方都同意才显示可一起做的小事。未配置模型时使用确定性 mock，无需密钥。没有内置真人或预先同意的候选。
+
+同一进程的 POST /api/meet 接收 JSON。join 传 memory 和 optIn:true，201 返回本浏览器的 token。后续请求以 Authorization: Bearer <token> 标识自己。action 可为 status、search、answer（answer 为 yes/no/unsure）、agree（附当前 proposal）或 leave。state 为 unmatched、ask、suggest、waiting_consent、connected 或 left。使用同一服务实例；每个参与者自行刷新。请在同源或 HTTPS 下使用，并将 token 留在访客自己的会话中。
+
+只保留结构化场景细节和配对状态；原文不落盘。撤回会解除双方关联，重启清空全部会话。关闭窗口本身不会撤回，离开前可点「撤回并退出」。未参与时输入停留在页面。配置 OPENAI_API_KEY 和 OPENAI_MODEL 后，复用模型层审核所述细节；服务器负责配对和记录同意。遇到不支持的描述会暂不匹配；体验共鸣不代表去过同一地点。X-Meet-Mode 显示实际判断模式。当前没有消息、照片上传或联系方式交换功能。

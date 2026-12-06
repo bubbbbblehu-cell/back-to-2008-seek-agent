@@ -39,7 +39,7 @@ $('interest').addEventListener('click',()=>{
 const wake=$('wake-chat');
 wake.addEventListener('cancel',event=>event.preventDefault());
 function showOpening(){
- nav++;active=null;chat.resetSeek();$('room-view').hidden=true;
+ window.showMeet(false);nav++;active=null;chat.resetSeek();$('room-view').hidden=true;
  if(!wake.open)wake.showModal();
 }
 function showItem(x){
@@ -49,6 +49,8 @@ function showItem(x){
  return card;
 }
 async function showRoom(id){
+ window.showMeet(id==='elephant-slide');
+ document.querySelector('.interest-wrap').hidden=id==='elephant-slide';
  const key=++nav;active=id;chat.resetSeek();
  if(wake.open)wake.close();$('room-view').hidden=false;$('room-title').textContent=info[id].name;
  $('room-index').textContent='ROOM '+info[id].n;$('room-description').textContent=info[id].description;

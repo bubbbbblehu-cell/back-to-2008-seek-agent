@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/chat-popup.css">
 <script src="/chat-popup.js" defer></script>
+<script src="/meet.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
 <body>
@@ -38,6 +39,9 @@
  </div>
 </dialog>
 <section id="room-view" hidden><button class="back" data-home>‹ 重新选择</button><header class="roomhead"><svg class="roomcover" role="presentation"><use id="room-art"></use></svg><div><p class="eyebrow" id="room-index"></p><h1 id="room-title" tabindex="-1"></h1><p class="intro" id="room-description"></p></div></header>
+<section id="meet-panel" class="guide" hidden aria-labelledby="meet-title">
+<h2 id="meet-title">在滑梯旁留张纸条</h2>
+<div id="meet-content"></div><small id="meet-mode"></small></section>
 <div class="roomcontent"><section class="exhibit" id="room-archive" tabindex="-1"><p class="eyebrow">ROOM ARCHIVE</p><h2 id="archive-title">房间档案</h2><p class="muted">下面是演示用的虚构档案，不是已经核实的真实记录。</p><div id="items" aria-live="polite"></div><div class="interest-wrap"><button type="button" id="interest" class="secondary" aria-pressed="false">我也想一起去找</button><p class="muted" id="interest-note">只记录在这台设备，不会发消息或安排见面。</p></div></section>
 <section class="guide" id="seek-panel" hidden><div class="guide-top"><span><span class="pixel lit"></span> 公园里的大象</span></div><h2>你小时候玩的那座，长这样吗？</h2><div class="seek-actions"><button id="open-seek" type="button" class="submit">帮我找那座</button><button type="button" id="see-clues" class="subtle">看看已有的线索</button></div></section></div>
 </section>
