@@ -28,15 +28,16 @@
 <header class="mast"><button class="home wordmark" data-home><span class="pixel"></span> 回到 2008</button><span class="station">MEMORY STATION <span>／</span> 相遇黑客松</span></header>
 <main>
 <section id="lobby">
- <div class="hero"><div><p class="eyebrow">记忆走廊 <span>01 — 03</span></p><h1>回到 <i>2008</i></h1><p class="intro">有些东西长大后就找不见了。<br>也许还有别人，记得同一个地方。</p><a class="jump" href="#room-list">先自己逛逛 <span aria-hidden="true">↓</span></a></div>
- <section class="guide" aria-labelledby="guide-title"><div class="guide-top"><span><span class="pixel lit"></span> 值班引导员</span></div>
- <h2 id="guide-title">你还记得什么？</h2><p class="guide-copy">说一幕忽然想起来的事。你也可以不聊天，直接去逛房间。</p>
- <button id="open-guide" type="button" class="submit">和引导员聊聊</button></section></div>
- <section id="room-list" aria-labelledby="rooms-title"><div class="bar"><div><p class="eyebrow">ROOM DIRECTORY</p><h2 id="rooms-title">今天开着三扇门</h2></div><span class="stamp">楼层 01</span></div><div class="rooms" id="rooms" aria-live="polite"></div></section>
+ <header class="wake"><p class="eyebrow">记忆走廊 · 2008</p><h1 tabindex="-1" id="wake-title">Hi，你醒啦。</h1><p class="intro">现在是 2008 年。<br>想先干嘛？</p></header>
+ <nav class="rooms" aria-label="选一扇门">
+  <a class="roomcard" href="#room/elephant-slide"><svg aria-hidden="true"><use href="#elephant-slide"></use></svg><span class="roomlabel"><span class="eyebrow">01 · 公园</span><strong>出门找小朋友玩</strong></span></a>
+  <a class="roomcard" href="#room/screen"><svg aria-hidden="true"><use href="#screen"></use></svg><span class="roomlabel"><span class="eyebrow">02 · 客厅</span><strong>打开电视看《快乐大本营》</strong></span></a>
+  <a class="roomcard" href="#room/keepsakes"><svg aria-hidden="true"><use href="#keepsakes"></use></svg><span class="roomlabel"><span class="eyebrow">03 · 旧抽屉</span><strong>翻翻抽屉里的宝贝</strong></span></a>
+ </nav>
 </section>
 <section id="room-view" hidden><button class="back" data-home>‹ 返回记忆走廊</button><header class="roomhead"><svg class="roomcover" role="presentation"><use id="room-art"></use></svg><div><p class="eyebrow" id="room-index"></p><h1 id="room-title" tabindex="-1"></h1><p class="intro" id="room-description"></p></div></header>
-<div class="roomcontent"><section class="exhibit"><p class="eyebrow">ROOM ARCHIVE</p><h2>房间档案</h2><p class="muted">下面是演示用的虚构档案，不是已经核实的真实记录。</p><div id="items" aria-live="polite"></div><div class="interest-wrap"><button type="button" id="interest" class="secondary" aria-pressed="false">我也想一起去找</button><p class="muted" id="interest-note">只记录在这台设备，不会发消息或安排见面。</p></div></section>
-<section class="guide" id="seek-panel" hidden><div class="guide-top"><span><span class="pixel lit"></span> 房间寻物员</span></div><h2>那座滑梯在哪儿？</h2><p class="guide-copy">告诉我你记得的样子。我只在本房的线索里找。</p><button id="open-seek" type="button" class="submit">和寻物员聊聊</button></section></div>
+<div class="roomcontent"><section class="exhibit" id="room-archive" tabindex="-1"><p class="eyebrow">ROOM ARCHIVE</p><h2 id="archive-title">房间档案</h2><p class="muted">下面是演示用的虚构档案，不是已经核实的真实记录。</p><div id="items" aria-live="polite"></div><div class="interest-wrap"><button type="button" id="interest" class="secondary" aria-pressed="false">我也想一起去找</button><p class="muted" id="interest-note">只记录在这台设备，不会发消息或安排见面。</p></div></section>
+<section class="guide" id="seek-panel" hidden><div class="guide-top"><span><span class="pixel lit"></span> 公园里的大象</span></div><h2>你小时候玩的那座，长这样吗？</h2><div class="seek-actions"><button id="open-seek" type="button" class="submit">帮我找那座</button><button type="button" id="see-clues" class="subtle">看看已有的线索</button></div></section></div>
 </section>
 </main>
 <footer><span>2008 / 2026</span><span>相遇黑客松联调版 · 未安排真实邀约</span></footer>

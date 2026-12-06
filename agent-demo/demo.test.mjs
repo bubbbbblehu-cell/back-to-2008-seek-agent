@@ -11,7 +11,11 @@ test('same-origin page and three-room flows work through one process',async t=>{
  const post=async(p,x)=>(await fetch(base+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})).json();
  const html=await open('/');
  assert.equal(html.status,200);
- assert.match(await html.text(),/今天开着三扇门/);
+ const welcome=await html.text();
+ assert.match(welcome,/Hi，你醒啦。/);
+ assert.match(welcome,/想先干嘛？/);
+ for(const id of ['elephant-slide','screen','keepsakes'])assert.ok(welcome.includes('href="#room/'+id+'"'));
+ assert.doesNotMatch(welcome,/open-guide|你还记得什么/);
  assert.match((await open('/app.js')).headers.get('Content-Type'),/javascript/);
  assert.match((await open('/styles.css')).headers.get('Content-Type'),/text\/css/);
  const {rooms}=await (await open('/api/rooms')).json();

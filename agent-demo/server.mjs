@@ -33,8 +33,8 @@ export function createServer({mode = process.env.SEEK_MODE || 'mock', decide, gu
     } catch { return send(400,invalid('请求需要有效 JSON。')); }
     const isGuide = req.url === '/api/guide';
     if (!isGuide) {
-      if (!validate(input)) return send(400,invalid('请提供非空记忆和最多两轮问答。'));
-      input = {memory:input.memory,answers:input.answers.map(({question,answer}) => ({question,answer}))};
+      if (!validate(input) || (input.roomId != null && input.roomId !== 'elephant-slide')) return send(400,invalid('请提供非空记忆和最多两轮问答。'));
+      input = {memory:input.memory,answers:input.answers.map(({question,answer}) => ({question,answer})),roomId:input.roomId};
     }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);

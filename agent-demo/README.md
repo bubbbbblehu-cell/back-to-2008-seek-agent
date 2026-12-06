@@ -8,7 +8,7 @@ Node.js 24，无第三方依赖。在此目录执行 `node server.mjs`，默认 
 curl -s http://127.0.0.1:8787/api/seek -H 'Content-Type: application/json' -d '{"memory":"小时候玩过灰色水泥大象滑梯","answers":[]}'
 ```
 
-返回 `{"action":"ask","question":"还记得滑梯周围有什么吗？比如湖、晾衣场，或进门时看到的东西？"}`。保留原 memory，以返回的 question 和用户回答「有湖的公园」组成 answers 数组中的第一项，再 POST 同一路径。mock 返回 `{"action":"found","clueIds":["DEMO-01"],"message":"演示候选：湖边公园的灰色水泥大象滑梯。仅对应虚构资料。"}`。
+返回 `{"action":"ask","question":"还记得它是什么颜色的吗？"}`。保留原 memory，以返回的 question 和用户回答「有湖的公园」组成 answers 数组中的第一项，再 POST 同一路径。mock 返回 `{"action":"found","clueIds":["DEMO-01"],"message":"演示候选：湖边公园的灰色水泥大象滑梯。仅对应虚构资料。"}`。
 
 ## 接口约定
 
@@ -23,6 +23,8 @@ curl -s http://127.0.0.1:8787/api/seek -H 'Content-Type: application/json' -d '{
 仅在服务端配置 SEEK_MODE=live、OPENAI_API_KEY 和账号可用的支持 JSON 输出的 OPENAI_MODEL。可按 .env.example 创建本机 .env，再执行 `node --env-file=.env server.mjs`。密钥缺失时 live 返回 502。仓库验收使用 mock 和故障注入。
 
 ## 三间房入口
+
+独立试玩运行 `node demo.mjs`，打开 http://127.0.0.1:8790/。三扇门直接进入房间，不调用入口问答。电视是老影视资料房，不提供节目视频。只有点公园里的「帮我找那座」才打开寻物弹窗，提交后请求 /api/seek。带上可选 roomId=elephant-slide 后，即使只说「有湖的公园」，也可以直接匹配本房演示线索。
 
 运行方式同上。GET /api/rooms 返回 rooms 数组，每项含 id、name、provisional。房间由 rooms.json 配置；keepsakes 的展示名「童年旧物」暂定。用户随时可点选，GET /api/rooms/{id} 返回房间信息及 items（id、description、demo、fictional）。elephant-slide 可继续调用 /api/seek；screen 和 keepsakes 提供虚构资料浏览。未知 ID 返回 404。
 

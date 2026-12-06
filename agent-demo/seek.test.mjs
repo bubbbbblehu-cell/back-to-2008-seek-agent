@@ -60,3 +60,13 @@ test('deadline returns 504',async t => {
   const post = await fixture(t,{timeoutMs:15,decide:() => new Promise(() => {})});
   assert.equal((await post({memory,answers:[]})).status,504);
 });
+
+test('in the slide room a location-only recollection can return a clue immediately',async t => {
+  const post = await fixture(t);
+  const input = {memory:'好像在一个有湖的公园',answers:[],roomId:'elephant-slide'};
+  assert.deepEqual((await post(input)).clueIds,['DEMO-01']);
+  assert.equal((await post({...input,roomId:null})).action,'ask');
+  assert.equal((await post({...input,roomId:'screen'})).status,400);
+  assert.notEqual((await post({...input,memory:'不是大象滑梯，在有湖的公园'})).action,'found');
+  assert.notEqual((await post({...input,memory:'找喷泉，在有湖的公园'})).action,'found');
+});

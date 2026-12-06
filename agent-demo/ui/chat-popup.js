@@ -2,7 +2,7 @@
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
 const button=(text,callback,cls)=>{const el=make('button',text,cls);el.type='button';el.addEventListener('click',callback);return el};
 const roomNames={'elephant-slide':'大象滑梯',screen:'老影视剧',keepsakes:'童年旧物'};
-function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({id,name})),onRoom=()=>{},onEvidence=()=>{}}={}){
+function mount({base='',seekRoomId='elephant-slide',rooms=()=>Object.entries(roomNames).map(([id,name])=>({id,name})),onRoom=()=>{},onEvidence=()=>{}}={}){
  const dlg=make('dialog',null,'memory-chat');
  const head=make('header',null,'mc-top'), label=make('div'), title=make('h2'), mode=make('span','等待开始','mc-mode');
  title.id='mc-title-'+(document.querySelectorAll('.memory-chat').length+1);dlg.setAttribute('aria-labelledby',title.id);
@@ -25,7 +25,8 @@ function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({i
  function start(which){
   ticket++;state={kind:which,memory:'',answers:[],question:null,busy:false,ended:false,sample:false};
   title.textContent=which==='guide'?'走廊引导员':'滑梯寻物员';mode.textContent='等待开始';log.replaceChildren();
-  append(which==='guide'?'有哪一幕忽然想起来了？不用讲完整，说一个小细节就好。':'说说你记得的那座滑梯吧。哪怕只有一点印象，我也可以翻翻这里的档案。');
+  append(which==='guide'?'有哪一幕忽然想起来了？不用讲完整，说一个小细节就好。':'你还记得它旁边有什么吗？说一个就行。');
+  input.placeholder=which==='seek'?'比如：好像在一个有湖的公园':'写下一句话';
   input.value='';done(false);
  }
  function open(which){
@@ -40,7 +41,7 @@ function mount({base='',rooms=()=>Object.entries(roomNames).map(([id,name])=>({i
   const s=state,index=++ticket,which=s.kind;s.busy=true;input.disabled=true;submit.disabled=true;
   let status=append('正在翻找…','wait');
   try{
-   const payload={memory:s.memory,answers:s.answers};if(which==='guide')payload.roomId=null;
+   const payload={memory:s.memory,answers:s.answers};payload.roomId=which==='guide'?null:seekRoomId;
    const r=await fetch(base+'/api/'+which,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
    const j=await r.json();if(!r.ok)throw Error(j.message||'后端暂时没回答。');
    if(index!==ticket)return;
