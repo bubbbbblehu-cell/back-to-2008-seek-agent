@@ -1,0 +1,1 @@
+{"name":"back-to-2008-demo","private":true,"scripts":{"dev":"node demo.mjs","test":"node --test"}}

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "DEMO-01",
+    "title": "湖边公园的灰色水泥大象滑梯",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "滑梯",
+      "大象",
+      "水泥"
+    ],
+    "details": [
+      "湖",
+      "码头"
+    ],
+    "exclude": [
+      "家属院"
+    ]
+  },
+  {
+    "id": "DEMO-02",
+    "title": "家属院晾衣场的灰色水泥大象滑梯",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "滑梯",
+      "大象",
+      "水泥"
+    ],
+    "details": [
+      "家属院",
+      "晾衣场"
+    ],
+    "exclude": [
+      "公园",
+      "湖"
+    ]
+  },
+  {
+    "id": "DEMO-03",
+    "title": "分辨公园与家属院的旧手绘地图，画着两处入口",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "地图",
+      "入口"
+    ],
+    "details": [
+      "手绘",
+      "地图"
+    ],
+    "exclude": []
+  },
+  {
+    "id": "DEMO-04",
+    "title": "蓝瓷砖拼成的喷水池",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "喷水池",
+      "喷泉"
+    ],
+    "details": [
+      "蓝瓷砖"
+    ],
+    "exclude": []
+  },
+  {
+    "id": "DEMO-05",
+    "title": "铁皮小亭的玻璃弹珠",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "弹珠"
+    ],
+    "details": [
+      "铁皮",
+      "小亭"
+    ],
+    "exclude": []
+  },
+  {
+    "id": "DEMO-06",
+    "title": "故事卡里的虚构同行意向：一起画滑梯；无真实用户或邀约",
+    "demo": true,
+    "fictional": true,
+    "objects": [
+      "同行",
+      "故事卡"
+    ],
+    "details": [
+      "画滑梯",
+      "故事卡"
+    ],
+    "exclude": []
+  }
+]
