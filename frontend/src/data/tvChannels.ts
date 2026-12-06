@@ -19,6 +19,7 @@ export const tvChannels: TvChannel[] = [
   {
     id: '01',
     title: '快乐星球',
+    source: 'assets/tv-happy-planet.mp4',
     audience: 28,
     memories: [
       { id: 'kp-1', nickname: '柚子汽水', period: '西安 · 2005 年', text: '放学回家连书包都顾不上放，就去开电视。那时候真想有台电脑，摁一下就能去快乐星球。', likes: 12 },

@@ -28,7 +28,7 @@ export function DeviceView({ mode, onIsland }: { mode: 'tv' | 'computer'; onIsla
 }
 
 function Television() {
-  const [power, setPower] = useState(false)
+  const [power, setPower] = useState(() => Boolean(tvChannels[0].source))
   const [channel, setChannel] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [signal, setSignal] = useState(false)
