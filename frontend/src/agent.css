@@ -1,0 +1,22 @@
+.encounter-toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+}
+.encounter-toolbar button, .slide-encounter button {
+  border: 1px solid #89785d;
+  border-radius: .5rem;
+  background: #f4ebd8;
+  color: #342a20;
+  padding: .45rem .8rem;
+}
+.encounter-form, .encounter-actions { display: grid; gap: .65rem; }
+.encounter-form textarea { width: 100%; font: inherit; resize: vertical; }
+.slide-encounter button:disabled { opacity: .55; }
+.slide-encounter small { display: block; margin-top: .4rem; }
+.game[data-outdoor="true"] { grid-template-rows: auto minmax(0, 1fr); }
+.game[data-outdoor="true"] .game-bar { min-height: var(--bar-height); flex-wrap: wrap; }
