@@ -2,12 +2,15 @@
 @media(max-width:720px){.mast,main,footer{width:calc(100% - 30px)}.station{font-size:9px}.hero{grid-template-columns:1fr;gap:22px;padding-top:35px}.rooms{grid-template-columns:1fr;gap:11px}.roomcard{display:grid;grid-template-columns:39% 61%;align-items:center}.roomcard svg{height:100%;min-height:101px;border-bottom:0;border-right:1px solid var(--line)}.roomlabel{padding:8px 10px}.roomhead{grid-template-columns:1fr}.roomcover{max-height:210px}.roomcontent{grid-template-columns:1fr}.roomcontent .guide{grid-row:1}.field input{font-size:16px}.field .submit{padding-inline:8px}footer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-.wake{padding:clamp(34px,8vw,86px) 0 clamp(21px,4vw,42px)}
-.wake h1{font-size:clamp(46px,7.9vw,94px);margin-bottom:14px}
-.wake .intro{font-size:clamp(18px,2.8vw,26px);line-height:1.5}
 .roomcard{text-decoration:none}
 .roomlabel strong{font-size:clamp(18px,2.25vw,27px);line-height:1.2}
 .seek-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 15px}
 .seek-actions .subtle{padding:4px 1px}
 #room-archive{scroll-margin-top:14px}
 #room-archive:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+
+.memory-chat.wake-chat[open]{display:block;margin:auto;width:min(500px,calc(100% - 32px));border-radius:17px 12px 17px 12px}
+.memory-chat.wake-chat .mc-log{min-height:0;max-height:min(76dvh,530px);padding:clamp(18px,5vw,32px);gap:18px}
+.memory-chat.wake-chat .mc-msg{max-width:100%;font-size:clamp(16px,4vw,18px);line-height:1.65}
+.memory-chat.wake-chat .mc-actions{display:grid;gap:8px}
+.memory-chat.wake-chat .mc-action{padding:10px 14px;text-decoration:none;line-height:1.45}

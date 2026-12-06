@@ -12,9 +12,11 @@ test('same-origin page and three-room flows work through one process',async t=>{
  const html=await open('/');
  assert.equal(html.status,200);
  const welcome=await html.text();
- assert.match(welcome,/Hi，你醒啦。/);
- assert.match(welcome,/想先干嘛？/);
- for(const id of ['elephant-slide','screen','keepsakes'])assert.ok(welcome.includes('href="#room/'+id+'"'));
+ const dialog=welcome.match(/<dialog[^>]*id="wake-chat"[^>]*>([\s\S]*?)<\/dialog>/)?.[1];
+ assert.ok(dialog);
+ assert.match(dialog,/class="mc-msg mc-bot">Hi，你醒啦。现在是 2008 年。想先干嘛？<\/p>/);
+ for(const id of ['elephant-slide','screen','keepsakes'])assert.ok(dialog.includes('href="#room/'+id+'"'));
+ assert.doesNotMatch(welcome,/id="lobby"/);
  assert.doesNotMatch(welcome,/open-guide|你还记得什么/);
  assert.match((await open('/app.js')).headers.get('Content-Type'),/javascript/);
  assert.match((await open('/styles.css')).headers.get('Content-Type'),/text\/css/);

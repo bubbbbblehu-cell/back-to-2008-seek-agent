@@ -81,7 +81,7 @@ function mount({base='',seekRoomId='elephant-slide',rooms=()=>Object.entries(roo
   sample.hidden=true;run();
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
- return {openGuide:()=>open('guide'),openSeek:()=>open('seek'),resetSeek:()=>{if(current()==='seek')start('seek')}};
+ return {openGuide:()=>open('guide'),openSeek:()=>open('seek'),resetSeek:()=>{if(current()==='seek'){if(dlg.open)dlg.close();start('seek')}}};
 }
 window.MemoryChat={mount};
 })();

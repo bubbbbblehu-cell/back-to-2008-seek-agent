@@ -27,15 +27,17 @@
 </svg>
 <header class="mast"><button class="home wordmark" data-home><span class="pixel"></span> 回到 2008</button><span class="station">MEMORY STATION <span>／</span> 相遇黑客松</span></header>
 <main>
-<section id="lobby">
- <header class="wake"><p class="eyebrow">记忆走廊 · 2008</p><h1 tabindex="-1" id="wake-title">Hi，你醒啦。</h1><p class="intro">现在是 2008 年。<br>想先干嘛？</p></header>
- <nav class="rooms" aria-label="选一扇门">
-  <a class="roomcard" href="#room/elephant-slide"><svg aria-hidden="true"><use href="#elephant-slide"></use></svg><span class="roomlabel"><span class="eyebrow">01 · 公园</span><strong>出门找小朋友玩</strong></span></a>
-  <a class="roomcard" href="#room/screen"><svg aria-hidden="true"><use href="#screen"></use></svg><span class="roomlabel"><span class="eyebrow">02 · 客厅</span><strong>打开电视看《快乐大本营》</strong></span></a>
-  <a class="roomcard" href="#room/keepsakes"><svg aria-hidden="true"><use href="#keepsakes"></use></svg><span class="roomlabel"><span class="eyebrow">03 · 旧抽屉</span><strong>翻翻抽屉里的宝贝</strong></span></a>
- </nav>
-</section>
-<section id="room-view" hidden><button class="back" data-home>‹ 返回记忆走廊</button><header class="roomhead"><svg class="roomcover" role="presentation"><use id="room-art"></use></svg><div><p class="eyebrow" id="room-index"></p><h1 id="room-title" tabindex="-1"></h1><p class="intro" id="room-description"></p></div></header>
+<dialog class="memory-chat wake-chat" id="wake-chat" aria-label="回到 2008">
+ <div class="mc-log">
+  <p class="mc-msg mc-bot">Hi，你醒啦。现在是 2008 年。想先干嘛？</p>
+  <div class="mc-actions" role="group" aria-label="选择接下来做什么">
+   <a class="mc-action" href="#room/elephant-slide">出门找小朋友玩</a>
+   <a class="mc-action" href="#room/screen">打开电视看《快乐大本营》</a>
+   <a class="mc-action" href="#room/keepsakes">翻翻抽屉里的宝贝</a>
+  </div>
+ </div>
+</dialog>
+<section id="room-view" hidden><button class="back" data-home>‹ 重新选择</button><header class="roomhead"><svg class="roomcover" role="presentation"><use id="room-art"></use></svg><div><p class="eyebrow" id="room-index"></p><h1 id="room-title" tabindex="-1"></h1><p class="intro" id="room-description"></p></div></header>
 <div class="roomcontent"><section class="exhibit" id="room-archive" tabindex="-1"><p class="eyebrow">ROOM ARCHIVE</p><h2 id="archive-title">房间档案</h2><p class="muted">下面是演示用的虚构档案，不是已经核实的真实记录。</p><div id="items" aria-live="polite"></div><div class="interest-wrap"><button type="button" id="interest" class="secondary" aria-pressed="false">我也想一起去找</button><p class="muted" id="interest-note">只记录在这台设备，不会发消息或安排见面。</p></div></section>
 <section class="guide" id="seek-panel" hidden><div class="guide-top"><span><span class="pixel lit"></span> 公园里的大象</span></div><h2>你小时候玩的那座，长这样吗？</h2><div class="seek-actions"><button id="open-seek" type="button" class="submit">帮我找那座</button><button type="button" id="see-clues" class="subtle">看看已有的线索</button></div></section></div>
 </section>

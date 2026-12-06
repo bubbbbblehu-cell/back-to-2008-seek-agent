@@ -24,7 +24,7 @@ curl -s http://127.0.0.1:8787/api/seek -H 'Content-Type: application/json' -d '{
 
 ## 三间房入口
 
-独立试玩运行 `node demo.mjs`，打开 http://127.0.0.1:8790/。三扇门直接进入房间，不调用入口问答。电视是老影视资料房，不提供节目视频。只有点公园里的「帮我找那座」才打开寻物弹窗，提交后请求 /api/seek。带上可选 roomId=elephant-slide 后，即使只说「有湖的公园」，也可以直接匹配本房演示线索。
+独立试玩运行 `node demo.mjs`，打开 http://127.0.0.1:8790/。启动后立即打开对话弹窗，第一句下面是三个选项，点击即进入房间；没有大厅中转，也不调用入口问答。电视是老影视资料房，不提供节目视频。只有点公园里的「帮我找那座」才打开寻物弹窗，提交后请求 /api/seek。带上可选 roomId=elephant-slide 后，即使只说「有湖的公园」，也可以直接匹配本房演示线索。
 
 运行方式同上。GET /api/rooms 返回 rooms 数组，每项含 id、name、provisional。房间由 rooms.json 配置；keepsakes 的展示名「童年旧物」暂定。用户随时可点选，GET /api/rooms/{id} 返回房间信息及 items（id、description、demo、fictional）。elephant-slide 可继续调用 /api/seek；screen 和 keepsakes 提供虚构资料浏览。未知 ID 返回 404。
 

@@ -36,9 +36,11 @@ $('interest').addEventListener('click',()=>{
  try{if(yes)localStorage.removeItem(interestKey());else localStorage.setItem(interestKey(),'1')}catch{transientInterest[active]=!yes}
  showInterest()
 });
-function showLobby(){
- const previous=active;nav++;active=null;chat.resetSeek();$('lobby').hidden=false;$('room-view').hidden=true;
- if(previous)document.querySelector('a[href="#room/'+previous+'"]')?.focus({preventScroll:true});
+const wake=$('wake-chat');
+wake.addEventListener('cancel',event=>event.preventDefault());
+function showOpening(){
+ nav++;active=null;chat.resetSeek();$('room-view').hidden=true;
+ if(!wake.open)wake.showModal();
 }
 function showItem(x){
  const card=mk('article',undefined,'item');
@@ -48,7 +50,7 @@ function showItem(x){
 }
 async function showRoom(id){
  const key=++nav;active=id;chat.resetSeek();
- $('lobby').hidden=true;$('room-view').hidden=false;$('room-title').textContent=info[id].name;
+ if(wake.open)wake.close();$('room-view').hidden=false;$('room-title').textContent=info[id].name;
  $('room-index').textContent='ROOM '+info[id].n;$('room-description').textContent=info[id].description;
  $('room-art').setAttribute('href','#'+id);
  $('seek-panel').hidden=id!=='elephant-slide';
@@ -64,7 +66,7 @@ async function showRoom(id){
    else $('items').append(mk('p','还没有陈列的资料，可以先向寻物员描述你记得的滑梯。','muted'));
  }catch{if(key===nav)$('items').replaceChildren(mk('p','房间档案暂时打不开。','muted'),btn('重试',()=>showRoom(id)))}
 }
-function route(){const id=location.hash.match(/^#room\/([a-z-]+)$/)?.[1];if(id&&Object.hasOwn(info,id))showRoom(id);else showLobby()}
+function route(){const id=location.hash.match(/^#room\/([a-z-]+)$/)?.[1];if(id&&Object.hasOwn(info,id))showRoom(id);else showOpening()}
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{location.hash='';window.scrollTo(0,0)}));
 window.addEventListener('hashchange',route);
 route();
