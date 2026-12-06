@@ -1,0 +1,24 @@
+.memory-chat{--mc-ink:#263d35;--mc-card:#fcf6e9;--mc-green:#294f42;box-sizing:border-box;color:var(--mc-ink);width:min(590px,calc(100% - 30px));max-height:min(80dvh,680px);padding:0;border:1px solid #69816d;border-radius:17px 12px 17px 12px;background:var(--mc-card);box-shadow:0 21px 78px #1c382e53;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif}
+.memory-chat[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.memory-chat::backdrop{background:#18302a8a}
+.memory-chat *{box-sizing:border-box}
+.memory-chat .mc-top{display:flex;justify-content:space-between;align-items:center;padding:15px 19px;background:#dfe7d1;border-bottom:1px solid #8b9c82;gap:8px}
+.memory-chat .mc-top h2{margin:0 0 4px;font-size:24px;line-height:1.2}
+.memory-chat .mc-mode{font-size:12px;color:#476455}
+.memory-chat .mc-log{overflow:auto;min-height:155px;max-height:54dvh;padding:16px;display:flex;flex-direction:column;gap:9px}
+.memory-chat .mc-msg{margin:0;align-self:flex-start;max-width:90%;font-size:16px;line-height:1.55;padding:9px 12px;border-radius:10px 10px 10px 3px;background:#e4ebdc;overflow-wrap:anywhere}
+.memory-chat .mc-human{align-self:flex-end;background:#f3e1b6;border-radius:10px 10px 3px 10px}
+.memory-chat .mc-wait{color:#4a6656;background:#efe9da}
+.memory-chat .mc-error{color:#7a3729;background:#f6e2d8}
+.memory-chat .mc-actions{display:flex;flex-wrap:wrap;gap:6px}
+.memory-chat button{font:inherit;cursor:pointer}
+.memory-chat button:disabled{cursor:default;opacity:.55}
+.memory-chat .mc-action,.memory-chat .mc-plain{background:#fff9eb;border:1px solid #8b9b85;color:#2e4e40;border-radius:7px;padding:6px 9px;font-size:14px}
+.memory-chat .mc-action:hover,.memory-chat .mc-plain:hover{background:#e4ecda}
+.memory-chat .mc-form{display:flex;gap:7px;padding:11px 15px 5px;border-top:1px dashed #9ba58d;margin:0}
+.memory-chat .mc-form input{min-width:0;flex:1;border:1px solid #8b9b85;border-radius:7px;background:#fffdf7;color:var(--mc-ink);padding:9px 10px;font:inherit;font-size:16px}
+.memory-chat .mc-send{border:1px solid #214538;color:#fff8e7;background:var(--mc-green);border-radius:7px;padding:9px 15px}
+.memory-chat .mc-foot{display:flex;gap:6px;padding:4px 15px 12px}
+.memory-chat .mc-foot button{font-size:12px;border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:2px}
+.memory-chat button:focus-visible,.memory-chat input:focus-visible{outline:2px solid #925d3c;outline-offset:2px}
+@media(max-width:560px){.memory-chat{width:99%;max-width:none;margin:auto auto 0;border-radius:16px 16px 0 0;max-height:85dvh}.memory-chat .mc-log{max-height:52dvh}}

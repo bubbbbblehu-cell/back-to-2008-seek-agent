@@ -1,0 +1,74 @@
+[
+  {
+    "id": "elephant-slide",
+    "name": "大象滑梯",
+    "keywords": [
+      "滑梯",
+      "滑道",
+      "游乐场",
+      "场地"
+    ],
+    "provisional": false,
+    "items": []
+  },
+  {
+    "id": "screen",
+    "name": "老影视剧",
+    "keywords": [
+      "电影",
+      "影视",
+      "电视剧",
+      "电视里",
+      "片尾曲",
+      "动画片",
+      "台词",
+      "荧幕",
+      "片段"
+    ],
+    "provisional": false,
+    "items": [
+      {
+        "id": "screen-demo-1",
+        "demo": true,
+        "fictional": true,
+        "description": "《巷口的夏天》：虚构电视剧片尾曲手抄页。"
+      },
+      {
+        "id": "screen-demo-2",
+        "demo": true,
+        "fictional": true,
+        "description": "《纸船》：虚构动画片的分镜草稿。"
+      }
+    ]
+  },
+  {
+    "id": "keepsakes",
+    "name": "童年旧物",
+    "keywords": [
+      "旧物",
+      "文具盒",
+      "铅笔盒",
+      "铁皮青蛙",
+      "玩具",
+      "弹珠",
+      "小人书",
+      "物品",
+      "物件"
+    ],
+    "provisional": true,
+    "items": [
+      {
+        "id": "keepsakes-demo-1",
+        "demo": true,
+        "fictional": true,
+        "description": "铁皮青蛙：虚构的上弦玩具说明卡。"
+      },
+      {
+        "id": "keepsakes-demo-2",
+        "demo": true,
+        "fictional": true,
+        "description": "双层文具盒：虚构的铅笔课表夹层图。"
+      }
+    ]
+  }
+]

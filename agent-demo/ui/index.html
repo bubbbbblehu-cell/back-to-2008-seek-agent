@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe7d3">
+<title>回到 2008 · 记忆走廊</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/chat-popup.css">
+<script src="/chat-popup.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="elephant-slide" viewBox="0 0 320 178">
+<rect width="320" height="178" fill="#bbc9a9"/><circle cx="251" cy="41" r="24" fill="#f2db9c"/><path d="M0 114Q70 49 137 111T320 100V178H0" fill="#9aaf88"/><path d="M0 134Q90 99 156 137T320 126V178H0" fill="#d9cc99"/><path d="M58 127h208m-182 18h60m23 7h72" stroke="#b29f76" stroke-width="2"/>
+<g stroke="#46594e" stroke-width="3" stroke-linejoin="round"><path d="M93 124L123 77h32l-31 48z" fill="#aabaac"/><path d="M104 108h28m-18-13h27m-18-13h27" fill="none"/>
+<path d="M130 111c-2-34 24-55 59-47 21-6 46 8 47 33 3 17 14 24 37 27l5 10c-40 2-59-14-66-28l-5 23h-20v-24h-25l-7 24h-19z" fill="#abb8ae"/><path d="M207 78c-37-15-37 35-9 29" fill="none"/><circle cx="218" cy="88" r="2.4" fill="#46594e"/></g>
+</symbol>
+<symbol id="screen" viewBox="0 0 320 178">
+<rect width="320" height="178" fill="#ccba99"/><path d="M0 120h320v58H0z" fill="#a57c61"/><path d="M0 140h320" stroke="#765e50" stroke-width="3"/><path d="M30 0v110m21-110v75m215-75v92m22-92v120" fill="none" stroke="#ead8af" stroke-width="3" opacity=".6"/>
+<path d="M145 44l-18-25m19 25 38-26" stroke="#534b43" stroke-width="3" stroke-linecap="round"/><rect x="77" y="42" width="166" height="100" rx="18" fill="#746758" stroke="#51463b" stroke-width="4"/><rect x="87" y="52" width="118" height="78" rx="19" fill="#b3c4a5" stroke="#4c5147" stroke-width="3"/><path d="M98 105l26-20 12 9 21-19 34 31" fill="none" stroke="#748b73" stroke-width="3"/><path d="M107 71h17m44 5h14m-65 39h63" stroke="#e6d7a8" opacity=".7" stroke-width="2"/><circle cx="222" cy="72" r="7" fill="#d4b57e"/><circle cx="222" cy="94" r="6" fill="#ab997d"/><path d="M214 119h17" stroke="#aaa38b" stroke-width="2"/>
+</symbol>
+<symbol id="keepsakes" viewBox="0 0 320 178">
+<rect width="320" height="178" fill="#c9b6aa"/><path d="M35 29l245 11-10 104-223 6z" fill="#dfc8aa"/><path d="M58 52l195 5-3 69-192-1z" fill="#b17759" stroke="#7e5e50" stroke-width="3"/><path d="M61 60l190 4-8 50-180 1z" fill="#e8b987"/><path d="M75 84l144-3 5 9-149 1-10-4z" fill="#6d8b7e"/><path d="M85 104l131-4 9 8-140 4-12-4z" fill="#b47753"/><path d="M110 60q43-51 80 0" fill="none" stroke="#9c715d" stroke-width="3"/><path d="M140 54l27 3m-14-17-2 27" stroke="#faf0cf" stroke-width="2"/><circle cx="256" cy="143" r="11" fill="#879d78"/><circle cx="277" cy="133" r="7" fill="#e2bf79"/><path d="M45 144l32-3" stroke="#8c6b64" stroke-width="2"/>
+</symbol>
+</svg>
+<header class="mast"><button class="home wordmark" data-home><span class="pixel"></span> 回到 2008</button><span class="station">MEMORY STATION <span>／</span> 相遇黑客松</span></header>
+<main>
+<section id="lobby">
+ <div class="hero"><div><p class="eyebrow">记忆走廊 <span>01 — 03</span></p><h1>回到 <i>2008</i></h1><p class="intro">有些东西长大后就找不见了。<br>也许还有别人，记得同一个地方。</p><a class="jump" href="#room-list">先自己逛逛 <span aria-hidden="true">↓</span></a></div>
+ <section class="guide" aria-labelledby="guide-title"><div class="guide-top"><span><span class="pixel lit"></span> 值班引导员</span></div>
+ <h2 id="guide-title">你还记得什么？</h2><p class="guide-copy">一句话就好。不确定是哪间房，我帮你找门。</p>
+ <button id="open-guide" type="button" class="submit">和引导员聊聊</button></section></div>
+ <section id="room-list" aria-labelledby="rooms-title"><div class="bar"><div><p class="eyebrow">ROOM DIRECTORY</p><h2 id="rooms-title">今天开着三扇门</h2></div><span class="stamp">楼层 01</span></div><div class="rooms" id="rooms" aria-live="polite"></div></section>
+</section>
+<section id="room-view" hidden><button class="back" data-home>‹ 返回记忆走廊</button><header class="roomhead"><svg class="roomcover" role="presentation"><use id="room-art"></use></svg><div><p class="eyebrow" id="room-index"></p><h1 id="room-title" tabindex="-1"></h1><p class="intro" id="room-description"></p></div></header>
+<div class="roomcontent"><section class="exhibit"><p class="eyebrow">ROOM ARCHIVE</p><h2>房间档案</h2><p class="muted">下面是演示用的虚构档案，不是已经核实的真实记录。</p><div id="items" aria-live="polite"></div><div class="interest-wrap"><button type="button" id="interest" class="secondary" aria-pressed="false">我也想一起去找</button><p class="muted" id="interest-note">只记录在这台设备，不会发消息或安排见面。</p></div></section>
+<section class="guide" id="seek-panel" hidden><div class="guide-top"><span><span class="pixel lit"></span> 房间寻物员</span></div><h2>那座滑梯在哪儿？</h2><p class="guide-copy">告诉我你记得的样子。我只在本房的线索里找。</p><button id="open-seek" type="button" class="submit">和寻物员聊聊</button></section></div>
+</section>
+</main>
+<footer><span>2008 / 2026</span><span>相遇黑客松联调版 · 未安排真实邀约</span></footer>
+</body></html>
